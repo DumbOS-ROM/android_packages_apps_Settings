@@ -113,6 +113,8 @@ public class HighlightablePreferenceGroupAdapter extends PreferenceGroupAdapter 
     @Override
     public void onBindViewHolder(PreferenceViewHolder holder, int position) {
         super.onBindViewHolder(holder, position);
+        holder.setDividerAllowedAbove(false);
+        holder.setDividerAllowedBelow(false);
         updateBackground(holder, position);
     }
 
@@ -130,8 +132,32 @@ public class HighlightablePreferenceGroupAdapter extends PreferenceGroupAdapter 
         } else if (Boolean.TRUE.equals(v.getTag(R.id.preference_highlighted))) {
             // View with highlight is reused for a view that should not have highlight
             removeHighlightBackground(holder, false /* animate */);
+        } else if (v != null && shouldApplyDumbOsCard(getItem(position))) {
+            v.setBackgroundResource(R.drawable.bg_dumbos_subpref_ripple);
         }
     }
+    private static boolean shouldApplyDumbOsCard(Preference pref) {
+        if (pref == null || pref instanceof androidx.preference.PreferenceCategory) {
+            return false;
+        }
+        final String cls = pref.getClass().getName();
+        if (cls.contains("HomepagePreference")
+                || cls.endsWith("LayoutPreference")
+                || cls.endsWith("FooterPreference")
+                || cls.endsWith("TopIntroPreference")
+                || cls.endsWith("MainSwitchPreference")
+                || cls.endsWith("IllustrationPreference")
+                || cls.endsWith("BannerMessagePreference")
+                || cls.endsWith("ZeroStatePreference")
+                || cls.endsWith("SpacePreference")
+                || cls.endsWith("TextReadingPreviewPreference")
+                || cls.endsWith("TextReadingResetPreference")
+                || "dumbos_about_hero".equals(pref.getKey())) {
+            return false;
+        }
+        return true;
+    }
+
 
     /**
      * A function can highlight a specific setting in recycler view.
@@ -249,7 +275,7 @@ public class HighlightablePreferenceGroupAdapter extends PreferenceGroupAdapter 
         final View v = holder.itemView;
         if (!animate) {
             v.setTag(R.id.preference_highlighted, false);
-            v.setBackgroundResource(mNormalBackgroundRes);
+            v.setBackgroundResource((holder.getAdapterPosition() >= 0 && shouldApplyDumbOsCard(getItem(holder.getAdapterPosition()))) ? R.drawable.bg_dumbos_subpref_ripple : mNormalBackgroundRes);
             Log.d(TAG, "RemoveHighlight: No animation requested - setting normal background");
             return;
         }
@@ -273,7 +299,7 @@ public class HighlightablePreferenceGroupAdapter extends PreferenceGroupAdapter 
             public void onAnimationEnd(Animator animation) {
                 // Animation complete - the background is now white. Change to mNormalBackgroundRes
                 // so it is white and has ripple on touch.
-                v.setBackgroundResource(mNormalBackgroundRes);
+                v.setBackgroundResource((holder.getAdapterPosition() >= 0 && shouldApplyDumbOsCard(getItem(holder.getAdapterPosition()))) ? R.drawable.bg_dumbos_subpref_ripple : mNormalBackgroundRes);
                 holder.setIsRecyclable(true);
             }
         });
