@@ -45,8 +45,6 @@ class TextReadingPreviewController extends BasePreferenceController implements
     private static final int LAYER_INITIAL_INDEX = 0;
     private static final int FRAME_INITIAL_INDEX = 0;
     static final int[] PREVIEW_SAMPLE_RES_IDS = new int[]{
-            R.layout.accessibility_text_reading_preview_app_grid,
-            R.layout.screen_zoom_preview_1,
             R.layout.accessibility_text_reading_preview_mail_content};
 
     private static final String PREVIEW_KEY = "preview";
@@ -107,13 +105,15 @@ class TextReadingPreviewController extends BasePreferenceController implements
         final Configuration origConfig = mContext.getResources().getConfiguration();
         final boolean isLayoutRtl =
                 origConfig.getLayoutDirection() == View.LAYOUT_DIRECTION_RTL;
+        final Configuration[] configs = createConfig(origConfig);
         final PreviewPagerAdapter pagerAdapter = new PreviewPagerAdapter(mContext, isLayoutRtl,
-                PREVIEW_SAMPLE_RES_IDS, createConfig(origConfig));
+                PREVIEW_SAMPLE_RES_IDS, configs);
         mPreviewPreference.setPreviewAdapter(pagerAdapter);
         mPreviewPreference.setCurrentItem(
                 isLayoutRtl ? PREVIEW_SAMPLE_RES_IDS.length - 1 : FRAME_INITIAL_INDEX);
-        final int initialPagerIndex =
+        final int rawPagerIndex =
                 mLastFontProgress * mDisplaySizeData.getValues().size() + mLastDisplayProgress;
+        final int initialPagerIndex = Math.max(0, Math.min(rawPagerIndex, configs.length - 1));
         pagerAdapter.setPreviewLayer(initialPagerIndex, LAYER_INITIAL_INDEX,
                 FRAME_INITIAL_INDEX, /* animate= */ false);
     }
