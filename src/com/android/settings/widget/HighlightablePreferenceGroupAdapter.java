@@ -114,6 +114,8 @@ public class HighlightablePreferenceGroupAdapter extends SettingsPreferenceGroup
     @Override
     public void onBindViewHolder(@NonNull PreferenceViewHolder holder, int position) {
         super.onBindViewHolder(holder, position);
+        holder.setDividerAllowedAbove(false);
+        holder.setDividerAllowedBelow(false);
         updateBackground(holder, position);
     }
 
@@ -131,8 +133,32 @@ public class HighlightablePreferenceGroupAdapter extends SettingsPreferenceGroup
         } else if (Boolean.TRUE.equals(v.getTag(R.id.preference_highlighted))) {
             // View with highlight is reused for a view that should not have highlight
             removeHighlightBackground(holder, false /* animate */, position);
+        } else if (v != null && shouldApplyDumbOsCard(preference)) {
+            v.setBackgroundResource(R.drawable.bg_dumbos_subpref_ripple);
         }
     }
+    private static boolean shouldApplyDumbOsCard(Preference pref) {
+        if (pref == null || pref instanceof androidx.preference.PreferenceCategory) {
+            return false;
+        }
+        final String cls = pref.getClass().getName();
+        if (cls.contains("HomepagePreference")
+                || cls.endsWith("LayoutPreference")
+                || cls.endsWith("FooterPreference")
+                || cls.endsWith("TopIntroPreference")
+                || cls.endsWith("MainSwitchPreference")
+                || cls.endsWith("IllustrationPreference")
+                || cls.endsWith("BannerMessagePreference")
+                || cls.endsWith("ZeroStatePreference")
+                || cls.endsWith("SpacePreference")
+                || cls.endsWith("TextReadingPreviewPreference")
+                || cls.endsWith("TextReadingResetPreference")
+                || "dumbos_about_hero".equals(pref.getKey())) {
+            return false;
+        }
+        return true;
+    }
+
 
     /**
      * A function can highlight a specific setting in recycler view. note: Before highlighting a
@@ -299,6 +325,9 @@ public class HighlightablePreferenceGroupAdapter extends SettingsPreferenceGroup
     }
 
     private @DrawableRes int getBackgroundRes(int position, boolean isHighlighted) {
+        if (!isHighlighted && position >= 0 && shouldApplyDumbOsCard(getItem(position))) {
+            return R.drawable.bg_dumbos_subpref_ripple;
+        }
         if (SettingsThemeHelper.isExpressiveTheme(mContext)) {
             Log.d(TAG, "[Expressive Theme] get rounded background, highlight = " + isHighlighted);
             return getRoundCornerDrawableRes(position, false, isHighlighted);

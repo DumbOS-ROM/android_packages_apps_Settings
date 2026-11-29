@@ -41,7 +41,7 @@ public class HomepagePreferenceLayoutHelper {
 
     public HomepagePreferenceLayoutHelper(Preference preference) {
         preference.setLayoutResource(
-                Flags.homepageRevamp()
+                false /* DumbOS classic OLED card layout */
                         ? R.layout.homepage_preference_v2
                         : R.layout.homepage_preference);
     }

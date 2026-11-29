@@ -44,9 +44,10 @@
     </style>
 
     <style name="Theme.AlertDialog.Base" parent="@style/Theme.AppCompat.DayNight.Dialog.Alert">
-        <item name="colorAccent">@android:color/system_primary_dark</item>
+        <item name="colorAccent">@android:color/white</item>
+        <item name="android:colorAccent">@android:color/white</item>
         <item name="android:colorError">@color/settings_dialog_colorError</item>
-        <item name="android:colorBackground">@android:color/system_surface_container_high_dark</item>
+        <item name="android:colorBackground">#0A0A0A</item>
     </style>
 
     <style name="Theme.Panel.Material" parent="Theme.Panel" >

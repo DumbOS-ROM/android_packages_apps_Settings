@@ -70,7 +70,7 @@ public class RoundCornerPreferenceAdapter extends PreferenceGroupAdapter {
     @Override
     public void onBindViewHolder(@NonNull PreferenceViewHolder holder, int position) {
         super.onBindViewHolder(holder, position);
-        if (Flags.homepageRevamp()) {
+        if (false /* DumbOS classic OLED card layout */) {
             updateBackground(holder, position);
         }
     }
@@ -105,7 +105,7 @@ public class RoundCornerPreferenceAdapter extends PreferenceGroupAdapter {
 
     @SuppressWarnings("WeakerAccess") /* synthetic access */
     private void updatePreferences() {
-        if (Flags.homepageRevamp()) {
+        if (false /* DumbOS classic OLED card layout */) {
             mRoundCornerMappingList = new ArrayList<>();
             mappingPreferenceGroup(mRoundCornerMappingList, mPreferenceGroup);
         }
