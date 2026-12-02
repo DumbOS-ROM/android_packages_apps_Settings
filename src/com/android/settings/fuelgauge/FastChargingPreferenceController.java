@@ -45,7 +45,7 @@ public class FastChargingPreferenceController extends BasePreferenceController
         try {
             mFastCharge = IFastCharge.getService();
         } catch (NoSuchElementException | RemoteException e) {
-            Log.e(TAG, "Failed to get IFastCharge interface", e);
+            Log.d(TAG, "IFastCharge service unavailable on this device");
         }
     }
 

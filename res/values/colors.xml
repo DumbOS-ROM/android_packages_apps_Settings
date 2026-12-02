@@ -68,28 +68,28 @@
     <color name="fallback_tintColor">#89000000</color>
 
     <!-- Dashboard/homepage icon background colors -->
-    <color name="homepage_network_background">#141414</color>
-    <color name="homepage_connected_device_background">#141414</color>
-    <color name="homepage_app_and_notification_background">#141414</color>
-    <color name="homepage_battery_background">#141414</color>
-    <color name="homepage_display_background">#141414</color>
-    <color name="homepage_sound_background">#141414</color>
-    <color name="homepage_storage_background">#141414</color>
-    <color name="homepage_security_background">#141414</color>
-    <color name="homepage_accounts_background">#141414</color>
-    <color name="homepage_accessibility_background">#141414</color>
-    <color name="homepage_emergency_background">#141414</color>
-    <color name="homepage_system_background">#141414</color>
-    <color name="homepage_support_background">#141414</color>
-    <color name="homepage_generic_icon_background">#141414</color>
-    <color name="homepage_location_background">#141414</color>
-    <color name="homepage_about_background">#141414</color>
-    <color name="homepage_privacy_background">#141414</color>
-    <color name="homepage_wallpaper_background">#141414</color>
-    <color name="homepage_notification_background">#141414</color>
+    <color name="homepage_network_background">#EDEDED</color>
+    <color name="homepage_connected_device_background">#EDEDED</color>
+    <color name="homepage_app_and_notification_background">#EDEDED</color>
+    <color name="homepage_battery_background">#EDEDED</color>
+    <color name="homepage_display_background">#EDEDED</color>
+    <color name="homepage_sound_background">#EDEDED</color>
+    <color name="homepage_storage_background">#EDEDED</color>
+    <color name="homepage_security_background">#EDEDED</color>
+    <color name="homepage_accounts_background">#EDEDED</color>
+    <color name="homepage_accessibility_background">#EDEDED</color>
+    <color name="homepage_emergency_background">#EDEDED</color>
+    <color name="homepage_system_background">#EDEDED</color>
+    <color name="homepage_support_background">#EDEDED</color>
+    <color name="homepage_generic_icon_background">#EDEDED</color>
+    <color name="homepage_location_background">#EDEDED</color>
+    <color name="homepage_about_background">#EDEDED</color>
+    <color name="homepage_privacy_background">#EDEDED</color>
+    <color name="homepage_wallpaper_background">#EDEDED</color>
+    <color name="homepage_notification_background">#EDEDED</color>
 
     <color name="contextual_card_dismissal_background">@*android:color/material_grey_100</color>
-    <color name="contextual_card_background">#070707</color>
+    <color name="contextual_card_background">#F7F7F7</color>
     <!-- End of dashboard/homepage icon background colors -->
 
     <color name="switchbar_background_color">@*android:color/material_grey_600</color>
@@ -134,7 +134,7 @@
     <!-- End of QR code scanner colors -->
 
     <!-- Search bar background color -->
-    <color name="search_bar_background">#070707</color>
+    <color name="search_bar_background">#F7F7F7</color>
 
     <color name="face_enroll_icon_color">#42a5f5</color> <!-- Blue 400 -->
 
@@ -219,4 +219,24 @@
 
     <!-- Icon tint color for battery usage system icon -->
     <color name="battery_usage_system_icon_color">?android:attr/textColorPrimary</color>
+
+    <!-- DumbOS Day (Light Mode) Monochrome Tokens -->
+    <color name="dumbos_canvas_bg">#FFFFFF</color>
+    <color name="dumbos_card_bg">#FFFFFF</color>
+    <color name="dumbos_card_stroke">#CCCCCC</color>
+    <color name="dumbos_hero_bg">#FAFAFA</color>
+    <color name="dumbos_hero_stroke">#BDBDBD</color>
+    <color name="dumbos_pill_bg">#EFEFEF</color>
+    <color name="dumbos_pill_stroke">#CCCCCC</color>
+    <color name="dumbos_subpref_bg">#FFFFFF</color>
+    <color name="dumbos_subpref_stroke">#D4D4D4</color>
+    <color name="dumbos_ripple">#18000000</color>
+    <color name="dumbos_text_primary">#111111</color>
+    <color name="dumbos_text_secondary">#555555</color>
+    <color name="dumbos_text_muted">#777777</color>
+    <color name="dumbos_divider">#E0E0E0</color>
+    <color name="dumbos_divider_subtle">#EAEAEA</color>
+    <color name="dumbos_icon_stroke">#111111</color>
+    <color name="dumbos_preview_bg">#F8F8F8</color>
+    <color name="dumbos_preview_stroke">#D4D4D4</color>
 </resources>
