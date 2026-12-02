@@ -458,8 +458,8 @@
         <item name="android:theme">@style/Theme.MaterialComponents.DayNight</item>
         <item name="cardCornerRadius">10dp</item>
         <item name="cardElevation">0dp</item>
-        <item name="cardBackgroundColor">#040404</item>
-        <item name="strokeColor">#4A4A4A</item>
+        <item name="cardBackgroundColor">@color/dumbos_card_bg</item>
+        <item name="strokeColor">@color/dumbos_hero_stroke</item>
         <item name="strokeWidth">1dp</item>
     </style>
 
@@ -467,9 +467,9 @@
         <item name="android:theme">@style/Theme.MaterialComponents.DayNight</item>
         <item name="cardCornerRadius">10dp</item>
         <item name="cardElevation">0dp</item>
-        <item name="cardBackgroundColor">#040404</item>
+        <item name="cardBackgroundColor">@color/dumbos_card_bg</item>
         <item name="strokeWidth">1dp</item>
-        <item name="strokeColor">#4A4A4A</item>
+        <item name="strokeColor">@color/dumbos_hero_stroke</item>
     </style>
 
     <style name="ConditionCardBorderlessButton"

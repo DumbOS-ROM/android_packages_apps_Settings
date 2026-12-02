@@ -82,5 +82,25 @@
 
     <!-- Connected displays -->
     <color name="display_topology_background_color">@color/settingslib_color_charcoal</color>
+
+    <!-- DumbOS Night (Dark OLED Mode) Monochrome Tokens -->
+    <color name="dumbos_canvas_bg">#000000</color>
+    <color name="dumbos_card_bg">#040404</color>
+    <color name="dumbos_card_stroke">#3D3D3D</color>
+    <color name="dumbos_hero_bg">#040404</color>
+    <color name="dumbos_hero_stroke">#4A4A4A</color>
+    <color name="dumbos_pill_bg">#0F0F0F</color>
+    <color name="dumbos_pill_stroke">#282828</color>
+    <color name="dumbos_subpref_bg">#040404</color>
+    <color name="dumbos_subpref_stroke">#383838</color>
+    <color name="dumbos_ripple">#22FFFFFF</color>
+    <color name="dumbos_text_primary">#F0F0F0</color>
+    <color name="dumbos_text_secondary">#888888</color>
+    <color name="dumbos_text_muted">#666666</color>
+    <color name="dumbos_divider">#1A1A1A</color>
+    <color name="dumbos_divider_subtle">#141414</color>
+    <color name="dumbos_icon_stroke">#FFFFFF</color>
+    <color name="dumbos_preview_bg">#070707</color>
+    <color name="dumbos_preview_stroke">#222222</color>
 </resources>
 
