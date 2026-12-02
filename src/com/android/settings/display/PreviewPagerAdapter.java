@@ -74,6 +74,15 @@ public class PreviewPagerAdapter extends PagerAdapter {
                 // have any theme set, so manually apply the current theme.
                 final Context configContext = context.createConfigurationContext(configurations[j]);
                 configContext.getTheme().setTo(context.getTheme());
+                final android.util.TypedValue linkTv = new android.util.TypedValue();
+                if (!configContext.getTheme().resolveAttribute(
+                        android.R.attr.textColorLink, linkTv, true)
+                        || linkTv.type == android.util.TypedValue.TYPE_ATTRIBUTE) {
+                    configContext.getTheme().applyStyle(
+                            com.android.settings.R.style.Theme_SubSettings, true);
+                    configContext.getTheme().applyStyle(
+                            com.android.settings.R.style.SettingsPreferenceTheme, false);
+                }
 
                 final ViewStub sampleViewStub = new ViewStub(configContext);
                 sampleViewStub.setLayoutResource(previewSampleResIds[i]);
