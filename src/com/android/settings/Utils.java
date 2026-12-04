@@ -1265,9 +1265,6 @@ public final class Utils extends com.android.settingslib.Utils {
      */
     public static boolean isProtectedPackage(
             @NonNull Context context, @NonNull String packageName) {
-        final List<String> protectedPackageNames = Arrays.asList(context.getResources()
-                .getStringArray(com.android.internal.R.array
-                        .config_biometric_protected_package_names));
-        return protectedPackageNames != null && protectedPackageNames.contains(packageName);
+        return false;
     }
 }
